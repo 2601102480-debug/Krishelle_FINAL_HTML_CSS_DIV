@@ -1,0 +1,1 @@
+Place your original fox.gif, cat.gif, welcome.gif and project artwork here. Do not rename existing files unless you also update the HTML/CSS. GIFs were not supplied as actual .gif files; screenshots are not animations.
