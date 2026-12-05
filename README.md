@@ -1,7 +1,7 @@
 # KRISHELLE'S FOX & INK PORTFOLIO — HTML / CSS / DIV
 
 ## WHAT THIS PACKAGE IS
-A separated-page portfolio (HTML, CSS, JavaScript) with Firebase Authentication and Firestore. The selected Firebase project is `loxy-portfolio`; its standard Firestore database is in Singapore with deletion protection. The dashboard is restricted to the configured owner and partner accounts. Firebase Cloud Functions are not required for this email/password-only login path.
+A separated-page portfolio (HTML, CSS, JavaScript) with Firebase Authentication, Firestore, and optional Cloud Functions. The selected Firebase project is `krishelle-final-html-css-div`. The dashboard is restricted to the configured owner and partner accounts. Firebase Cloud Functions are not required for the email/password-only login path.
 
 ## FIRST: HOW TO OPEN IT IN VS CODE
 1. Download `Krishelle_FINAL_HTML_CSS_DIV.zip`.
@@ -101,14 +101,14 @@ The included code implements the general design and interaction patterns; it is 
 
 ## FIREBASE LOGIN AND SPARK DEPLOYMENT
 
-The Firebase project is `loxy-portfolio`; its Hosting URL is `https://loxy-portfolio.web.app`. The source permits only these existing Firebase accounts to use the dashboard:
+The Firebase project is `krishelle-final-html-css-div`; its Hosting URL is `https://krishelle-final-html-css-div.web.app`. The source permits only these configured Firebase accounts to use the dashboard:
 
-- Owner: `gayumanekrishelle@gmail.com` (UID `ieTxbQZAsdd2iffWwsx7qzwHTUw1`)
-- Partner: `pm.rosalejos23@gmail.com` (UID `JYeYBYOUQGTmqZKeFBYXMhfLnpw1`)
+- Owner: `gayumanekrishelle@gmail.com` (UID `fdAZPJ35RZWcasMcfTzdbfSMYiO2`)
+- Partner: `pm.rosalejos23@gmail.com` (UID `ciz1J9RjIOP0TiJSD1Ad4vDAuGu2`)
 
 ### Configure the real accounts
 
-1. In Firebase Console, choose project `loxy-portfolio`, then open **Authentication → Sign-in method** and enable **Email/Password**.
+1. In Firebase Console, choose project `krishelle-final-html-css-div`, then open **Authentication → Sign-in method** and enable **Email/Password**.
 2. Under **Authentication → Users**, confirm that each authorized account exists and has a verified email. If an account is missing, create it through the Firebase Console or the owner's account-creation flow, then complete email verification. Do not share passwords or place them in project files.
 3. Confirm **Firestore Database** is active and the published rules match `firestore.rules`. Rules require the exact UID, matching email, and verified email; all other users are denied.
 4. Sign in at `login.html` using the account's own email and password. A verified account outside the owner/partner allowlist is signed out and denied dashboard access.
@@ -118,12 +118,21 @@ The Firebase project is `loxy-portfolio`; its Hosting URL is `https://loxy-portf
 From PowerShell in the project root, first confirm the selected project is correct:
 
 ```powershell
+npm install -g firebase-tools
+firebase login
 firebase projects:list
-firebase use loxy-portfolio
-firebase deploy --only firestore:rules,hosting --project loxy-portfolio
+firebase use krishelle-final-html-css-div
+firebase deploy --only firestore:rules,hosting --project krishelle-final-html-css-div
 ```
 
 The deploy command publishes only this portfolio's Hosting files and Firestore rules. No billing upgrade is needed for this Hosting/Firestore-only deployment. It does not deploy Cloud Functions, send email, create Firebase Auth users, or grant access to new accounts. The Functions package intentionally has no deployment script to avoid accidentally deploying paid services.
+
+To run the Functions emulator without deploying, install the Functions dependencies and run this from the project root:
+
+```powershell
+npm --prefix functions install
+npm --prefix functions run serve
+```
 
 ### Services and Spark limitations
 
@@ -142,7 +151,7 @@ The deploy command publishes only this portfolio's Hosting files and Firestore r
 
 - Implemented in source: password-only sign-in, required Firebase email verification, owner/partner UID-and-email allowlist, and matching Firestore read restrictions.
 - Implemented in source only: canvas Garden game, Services catalog, request validation, private commission tracking, booking approval slot locks, service-management controls, and editable draft terms.
-- Not verified live from this workspace: Firebase account state, deployed rules, and production sign-in. These require the project owner's Firebase Console and account authorization.
+- Not verified live from this workspace: Firebase account state, App Check site-key/domain configuration, deployed rules, and production sign-in. These require the project owner's Firebase Console and account authorization.
 - Not deployed during this change. Hosting, rules, and Functions source do not yet include these updates on the live site.
 - Pending configuration: link billing if the owner approves, deploy the added Functions and Firestore rules, configure secure Storage uploads, configure an email delivery provider, and resolve the current App Check errors before enabling live submissions.
 - Not implemented: payment processing, recorded deposits, revenue summaries, customer notifications, and direct file attachments. No payments are taken and no email delivery is simulated.
