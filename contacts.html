@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact | Krishelle Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="home.html">✦ K<span>G</span></a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="services.html" >Services✿</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" aria-label="Switch theme">☾</button>
+        <a href="login.html" title="Staff login">♙ Staff</a>
+      </div>
+    </nav>
+    <div class="page-wrap">
+      <section class="section" id="contact">
+        <div class="section-head">
+          <p class="eyebrow">04 / SAY HELLO</p>
+          <h2>Let's create something.</h2>
+        </div>
+        <div class="two-col">
+          <article class="panel">
+            <h3>Find me online</h3>
+            <p><a href="mailto:gayumanekrishelle@gmail.com">✉ Email Krishelle</a></p>
+            <p><a href="https://www.facebook.com/share/1Sr5bTuViN/" rel="noopener" target="_blank">↗ Facebook — Ssh elley shots</a></p>
+            <p><a href="https://www.instagram.com/my_ministract_animation712/" rel="noopener" target="_blank">↗ Instagram — Art &amp; animation</a></p>
+            <p>Discord username: <button class="textbtn" id="copyDiscord">istingkols172 ⧉</button></p>
+            <p>GCash support number: <button class="textbtn" id="copyGcash">09350973712 ⧉</button></p>
+            <img alt="Instagram QR code" class="qr" src="assets/instagram-qr.png"/>
+          </article>
+          <form class="panel" id="contactForm">
+            <h3>Send a message</h3>
+            <label>Your name<input maxlength="100" name="name" required=""/></label>
+            <label>Your email<input maxlength="254" name="email" required="" type="email"/></label>
+            <label>Subject<select name="subject"><option>Collaboration</option><option>Support</option><option>Art commission</option><option>Other</option></select></label>
+            <label>Your message and feedback<textarea maxlength="5000" name="message" required="" rows="5"></textarea></label>
+            <button class="primary" type="submit">Send message</button>
+            <p class="muted" id="contactStatus" role="status" aria-live="polite">Submit your message securely for review.</p>
+            <p class="muted" id="contactFallback" hidden><a href="mailto:gayumanekrishelle@gmail.com">Open an email draft instead ↗</a></p>
+          </form>
+        </div>
+        <div class="qr-section">
+          <h3>Find my art Instagram</h3>
+          <img src="assets/instagram-qr.png" alt="Instagram QR code for my_ministract_animation712" class="qr" loading="lazy">
+        </div>
+      </section>
+    </div>
+    <footer class="site-footer">
+      © <span id="year"></span> Krishelle M. Gayumane · Made with art & imagination · <a href="index.html">Entrance</a>
+    </footer>
+    <div class="floating-dock" aria-label="Quick navigation">
+       <a href="welcome.html" title="Welcome">
+            ⌂
+        </a>
+
+        <a href="index.html" title="Entrance">
+            🍂
+        </a>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-functions-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js"></script>
+    <script src="firebase-workflows.js?v=20261204-auth-diagnostics"></script>
+    <script src="pages.js"></script>
+  </body>
+</html>

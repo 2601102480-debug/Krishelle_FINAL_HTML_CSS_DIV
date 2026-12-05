@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Staff Dashboard | Krishelle Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page-wrap" id="dashboardGate">
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">AUTHORIZED TEAM ONLY</p>
+          <h2>Staff dashboard</h2>
+          <p id="dashboardStatus" role="status" aria-live="polite">Checking your sign-in…</p>
+        </div>
+        <a class="primary" href="login.html?next=dashboard.html">Go to Staff Login</a>
+      </section>
+    </div>
+    <div class="dashboard" id="dashboard" hidden>
+        <aside>
+          <h2>✦Studio</h2>
+          <p>Team dashboard</p>
+          <a href="#dashStats">Overview</a><a href="#dashContent">Gallery editor</a><a href="#dashRequests">Inquiries</a><a href="#creativeServicesAdmin">Services</a><a href="#creativeRequestsAdmin">Commissions &amp; bookings</a>
+          <button id="returnSite">← View portfolio</button>
+          <button id="signOut">Sign out</button>
+        </aside>
+        <div class="dash-main">
+          <p class="eyebrow">AUTHORIZED TEAM ONLY</p>
+          <h2>Creative team dashboard.</h2>
+          <p>Only the verified owner and authorized partner account can access protected requests.</p>
+          <div class="stats" id="dashStats">
+            <article>
+              <strong id="statRequests">—</strong><span>Contact requests</span>
+            </article>
+            <article>
+              <strong id="statOpenRequests">—</strong><span>Open inquiries</span>
+            </article>
+            <article>
+              <strong id="statAccessRequests">—</strong><span>Pending access requests</span>
+            </article>
+          </div>
+          <div class="panel">
+            <h3>Analytics and payments</h3>
+            <p class="muted">Visitor analytics are not enabled. Payment processing is not connected.</p>
+          </div>
+          <div class="panel" id="dashContent">
+            <h3>Add artwork (this browser only)</h3>
+            <form id="addArtForm">
+              <label>Title<input name="title" required=""/></label>
+              <label>Category<select name="category"><option value="illustration">Illustration</option><option value="photography">Photography</option><option value="animation">Animation</option></select></label>
+              <label>Image/GIF URL or relative file path<input name="url" placeholder="assets/my-art.gif" required=""/></label>
+              <button class="primary">Add to gallery</button>
+            </form>
+            <div id="manageGallery"></div>
+          </div>
+          <div class="panel" id="dashRequests">
+            <h3>Contact requests</h3>
+            <div id="requestsList" aria-live="polite"><p class="muted">Loading requests…</p></div>
+          </div>
+          <section class="panel" id="creativeServicesAdmin">
+            <h3>Services, pricing &amp; availability</h3>
+            <p class="muted">Published records feed the public Services page. No prices or availability are displayed until the team saves them.</p>
+            <form id="creativeServiceForm" class="service-admin-form">
+              <label>Service ID<input name="id" list="serviceIdOptions" pattern="[a-z0-9][a-z0-9-]{1,63}" required></label>
+              <datalist id="serviceIdOptions">
+                <option value="portrait-photography"><option value="creative-photography"><option value="event-photography"><option value="product-photography"><option value="nature-photography"><option value="couple-photography"><option value="photo-editing-retouching"><option value="cinematic-photography">
+                <option value="character-animation"><option value="frame-by-frame-animation"><option value="animated-gifs"><option value="short-animated-films"><option value="logo-animation"><option value="animated-illustrations"><option value="character-loop-animation"><option value="storyboarding"><option value="animatics">
+                <option value="character-design"><option value="original-character-commissions"><option value="anime-illustrations"><option value="digital-portraits"><option value="couple-illustrations"><option value="abstract-art"><option value="concept-art"><option value="background-illustrations"><option value="comic-illustrations"><option value="custom-profile-pictures">
+                <option value="logo-design"><option value="poster-design"><option value="social-media-graphics"><option value="promotional-materials"><option value="digital-invitations"><option value="book-cover-design"><option value="magazine-layout"><option value="brochure-design"><option value="brand-identity"><option value="editorial-illustration">
+                <option value="cinematic-video-editing"><option value="short-reels"><option value="promotional-videos"><option value="creative-montages"><option value="color-grading"><option value="motion-graphics"><option value="animated-introductions"><option value="social-media-content">
+              </datalist>
+              <label>Category
+                <select name="category" required>
+                  <option value="" selected disabled>Choose a category</option>
+                  <option value="photography">Photography</option><option value="animation">2D Animation</option><option value="illustration">Digital Art &amp; Illustration</option><option value="design">Graphic &amp; Editorial Design</option><option value="video">Video Editing</option>
+                </select>
+              </label>
+              <label>Service title<input name="title" maxlength="120" required></label>
+              <label>Starting price in PHP<input name="startingPricePhp" type="number" min="0" max="5000000" step="1" placeholder="Leave blank to show Request a Quote"></label>
+              <label>Estimated turnaround<input name="turnaround" maxlength="120" placeholder="Set after review"></label>
+              <label>Portfolio image path<input name="image" maxlength="300" placeholder="assets/forest-art.png"></label>
+              <label class="wide">Public description<textarea name="description" maxlength="1000" required></textarea></label>
+              <label>Availability
+                <select name="availability" required>
+                  <option value="" selected disabled>Choose an availability</option>
+                  <option>Commissions Open</option><option>Limited Slots</option><option>Fully Booked</option><option>Temporarily Closed</option><option>Coming Soon</option>
+                </select>
+              </label>
+              <label class="wide"><span><input name="published" type="checkbox"> Publish this service and its availability</span></label>
+              <div class="wide"><button class="primary" type="submit">Save service</button><p id="creativeServiceStatus" class="muted" role="status" aria-live="polite"></p></div>
+            </form>
+            <div id="creativeServicesList" class="service-request-list" aria-live="polite"></div>
+          </section>
+          <section class="panel" id="creativeRequestsAdmin">
+            <h3>Commission requests</h3>
+            <div id="creativeCommissionList" class="service-request-list" aria-live="polite"><p class="muted">Loading commission requests…</p></div>
+            <h3>Photography bookings</h3>
+            <p class="muted">A requested date is not reserved until a team member approves it. The server checks confirmed time slots when approving.</p>
+            <div id="creativeBookingList" class="service-request-list" aria-live="polite"><p class="muted">Loading booking requests…</p></div>
+          </section>
+          <section class="panel">
+            <h3>Commission terms</h3>
+            <p class="muted">Only the owner can publish final terms. Until published, customers see a clearly marked draft.</p>
+            <form id="creativeTermsForm" class="service-terms-editor">
+              <label>Draft or approved terms<textarea name="content" maxlength="10000" required></textarea></label>
+              <label><span><input name="published" type="checkbox"> Publish these owner-approved terms</span></label>
+              <button class="primary" type="submit">Save terms</button>
+              <p id="creativeTermsStatus" class="muted" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <div class="panel" id="dashAccessRequests" hidden>
+            <h3>Staff access requests</h3>
+            <div id="accessRequestsList" aria-live="polite"><p class="muted">Loading requests…</p></div>
+          </div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-functions-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js"></script>
+    <script src="firebase-workflows.js?v=20261204-auth-diagnostics"></script>
+    <script src="pages.js"></script>
+    <script src="services-admin.js"></script>
+  </body>
+</html>

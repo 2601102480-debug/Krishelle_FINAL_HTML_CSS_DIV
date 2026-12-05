@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Projects | Krishelle Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="home.html">✦ K<span>M</span></a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="services.html" >Services✿</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" aria-label="Switch theme">☾</button>
+        <a href="login.html" title="Staff login">♙ Staff</a>
+      </div>
+    </nav>
+    <div class="page-wrap">
+      <section class="section" id="projects">
+        <div class="section-head">
+          <p class="eyebrow">02 / SELECTED WORK</p>
+          <h2>View our projects</h2>
+        </div>
+        <div class="project-carousel">
+          <button aria-label="Previous project" id="prevProject">←</button>
+          <article class="project-card">
+            <div class="project-art" id="projectArt">
+              ✦
+            </div>
+            <p class="eyebrow" id="projectCount">01 / 03</p>
+            <h3 id="projectTitle">Little Garden</h3>
+            <p id="projectDesc">A cozy interactive planting game.</p>
+            <a href="garden.html" id="projectLink">Explore project ↗</a>
+          </article>
+          <button aria-label="Next project" id="nextProject">→</button>
+        </div>
+      </section>
+    </div>
+    <footer class="site-footer">
+      © <span id="year"></span> Krishelle M. Gayumane · Made with art & imagination · <a href="index.html">Entrance</a>
+    </footer>
+    <div class="floating-dock" aria-label="Quick navigation">
+      <a href="welcome.html" title="Welcome">
+            ⌂
+        </a>
+
+        <a href="index.html" title="Entrance">
+            🍂
+        </a>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js"></script>
+    <script src="pages.js"></script>
+  </body>
+</html>

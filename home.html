@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Home Portfolio</title>
+
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <nav class="nav">
+
+        <a class="brand" href="home.html">
+            ✦ K<span>M</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contacts.html">Contacts</a>
+            <a href="services.html">Services✿</a>
+        </div>
+
+        <div class="nav-actions">
+
+            <a href="login.html" title="Staff login">
+                ♙ Staff
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="page-wrap" id="home">
+
+        <!-- =========================================
+             KRISHELLE AND MARLETH INTRODUCTION
+        ========================================== -->
+
+        <section class="section intro" id="about">
+
+               <!-- =========================================
+             CREATIVE STORYTELLING
+        ========================================== -->
+
+        <section class="section hero creative-story">
+
+            <div class="creative-story-copy">
+
+                <h2>
+                   Your vision.<br>
+                    Our<em>creative magic.</em>
+                </h2>
+
+                <p>
+                    We are a creative studio that specializes in visual storytelling and multimedia design.
+                    We transform ideas into captivating advertisements, 
+                    cinematic videos, animations, illustrations, 
+                    photography, and digital designs that inspire audiences 
+                    and bring brands to life.
+                </p>
+
+
+            </div>
+
+            <!-- FOX ILLUSTRATION -->
+
+            <div class="hero-illustration">
+
+                <div class="moon"></div>
+
+                <div class="image-fox" aria-hidden="true">
+                    
+                    <img
+                        src="assets/Loxy background.gif"
+                        alt="Loxy the fox illustration"
+                    >
+                </div>
+
+                <p>
+                    THE LITTLE FOX STUDIO<br>
+                    EST. 2026
+                </p>
+
+            </div>
+
+        </section>
+            
+
+            <!-- KRISHELLE PORTFOLIO -->
+
+            <article class="intro-card">
+
+                <div class="portrait">
+
+                    <img
+                        src="assets/K.jpeg"
+                        data-day-src="assets/K.jpeg"
+                        data-night-src="assets/krishelle.jpg"
+                        alt="Krishelle portrait"
+                        onerror="this.style.display='none'"
+                    >
+
+                </div>
+
+                <div class="intro-copy">
+
+                    <h2>
+                        HELLO, I'M<br>
+                        KRISHELLE
+                    </h2>
+
+                    <p>
+                        I am passionate about creativity,
+                        technology, and exploring new ways
+                        to bring imagination to life through
+                        digital art and design.
+                    </p>
+
+                    <small>
+                        STUDENT · MULTIMEDIA DESIGNER ·
+                        ILLUSTRATOR · ARTIST · PHOTOGRAPHER
+                    </small>
+
+                </div>
+
+                <!-- KRISHELLE ANIMATED AVATAR -->
+
+                <img
+                    class="intro-avatar"
+                    src="assets/my animation girll2.gif"
+                    alt=""
+                    aria-hidden="true"
+                >
+
+            </article>
+
+            <!-- PARTNER DIVIDER -->
+
+            <div class="partner-line">
+                PARTNER
+            </div>
+
+            <!-- MARLETH PORTFOLIO -->
+
+            <article class="intro-card reversed">
+
+                <div class="portrait">
+
+                    <img
+                        src="assets/M.jpg"
+                        data-day-src="assets/M.jpg"
+                        data-night-src="assets/Marleth.jpg"
+                        alt="Marleth portrait"
+                        onerror="this.style.display='none'"
+                    >
+
+                </div>
+                    
+                <div class="intro-copy">
+
+                    <h2>
+                        HELLO, I'M<br>
+                        MARLETH
+                    </h2>
+
+                    <p>
+                        Exploring creative ideas through
+                        design, visual storytelling,
+                        and multimedia collaboration.
+                        <small>
+                        CREATIVE PARTNER
+                    </small>
+                    </p>
+
+                    
+                    <a
+                    class="primary linkbtn"
+                    href="projects.html"
+                >
+                    View our projects ↗
+                </a>
+
+                </div>
+
+                <!-- MARLETH ANIMATED AVATAR -->
+
+                <img
+                    class="intro-avatar"
+                    src="assets/mommy marleth mini.gif"
+                    alt=""
+                    aria-hidden="true"
+                >
+
+            </article>
+            
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="site-footer">
+
+        © <span id="year"></span>
+        Krishelle M. Gayumane and Marleth Rosalejos ·
+        Made with art &amp; imagination ·
+
+
+    </footer>
+
+    <!-- =========================================
+         FLOATING NAVIGATION
+    ========================================== -->
+
+    <div
+        class="floating-dock"
+        aria-label="Quick navigation"
+    >
+
+        <a href="welcome.html" title="Welcome">
+            ⌂
+        </a>
+
+        <a href="index.html" title="Entrance">
+            🍂
+        </a>
+
+    </div>
+
+    <!-- =========================================
+         FIREBASE CONFIGURATION
+    ========================================== -->
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+
+    <script src="firebase-client.js"></script>
+
+    <!-- MAIN PAGE JAVASCRIPT -->
+
+    <script src="pages.js"></script>
+
+</body>
+
+</html>

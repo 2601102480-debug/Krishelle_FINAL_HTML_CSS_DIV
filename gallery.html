@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gallery | Krishelle Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="home.html">✦ K<span>G</span></a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="services.html" >Services✿</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" aria-label="Switch theme">☾</button>
+        <a href="login.html" title="Staff login">♙ Staff</a>
+      </div>
+    </nav>
+    <div class="page-wrap">
+      <section class="section" id="gallery">
+        <div class="section-head">
+          <p class="eyebrow">03 / ART ARCHIVE</p>
+          <h2>Gallery</h2>
+        </div>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="illustration">Illustration</button>
+          <button class="filter" data-filter="photography">Photography</button>
+          <button class="filter" data-filter="animation">Animation</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <p class="muted">The admin can add or remove artwork in the local dashboard demo. To make uploads permanent for all visitors, connect cloud storage and a database.</p>
+      </section>
+    </div>
+    <footer class="site-footer">
+      © <span id="year"></span> Krishelle M. Gayumane · Made with art & imagination · <a href="index.html">Entrance</a>
+    </footer>
+    <div class="floating-dock" aria-label="Quick navigation">
+       <a href="welcome.html" title="Welcome">
+            ⌂
+        </a>
+
+        <a href="index.html" title="Entrance">
+            🍂
+        </a>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js"></script>
+    <script src="pages.js"></script>
+  </body>
+</html>

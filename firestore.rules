@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return signedIn()
+        && request.auth.uid == 'ieTxbQZAsdd2iffWwsx7qzwHTUw1'
+        && request.auth.token.email == 'gayumanekrishelle@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isPartner() {
+      return signedIn()
+        && request.auth.uid == 'JYeYBYOUQGTmqZKeFBYXMhfLnpw1'
+        && request.auth.token.email == 'pm.rosalejos23@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAuthorizedTeam() {
+      return isOwner() || isPartner();
+    }
+
+    match /services/{serviceId} {
+      allow get, list: if isAuthorizedTeam() || resource.data.published == true;
+      allow create, update, delete: if false;
+    }
+
+    match /creativeSettings/{settingId} {
+      allow get: if isAuthorizedTeam() || settingId == 'terms';
+      allow list, create, update, delete: if false;
+    }
+
+    match /commissionRequests/{requestId} {
+      allow read: if isAuthorizedTeam();
+      allow create, update, delete: if false;
+    }
+
+    match /photographyBookings/{bookingId} {
+      allow read: if isAuthorizedTeam();
+      allow create, update, delete: if false;
+    }
+
+    match /bookingSlots/{slotId} {
+      allow read, write: if false;
+    }
+
+    match /creativeRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    match /contactRequests/{requestId} {
+      allow read: if isOwner() || isPartner();
+      allow create, delete: if false;
+      allow update: if (isOwner() || isPartner())
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['new', 'in-progress', 'resolved']
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /accessRequests/{requestId} {
+      allow read: if isOwner();
+      allow create, delete: if false;
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'reviewedAt'])
+        && request.resource.data.status in ['pending', 'approved', 'rejected']
+        && request.resource.data.reviewedAt == request.time;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
