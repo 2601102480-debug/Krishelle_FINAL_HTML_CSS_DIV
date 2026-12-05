@@ -4,11 +4,16 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ========================================
+    // AUTHENTICATION
+    // ========================================
+
     function signedIn() {
       return request.auth != null;
     }
 
     // OWNER ACCOUNT
+
     function isOwner() {
       return signedIn()
         && request.auth.uid == 'fdAZPJ35RZWcasMcfTzdbfSMYiO2'
@@ -17,6 +22,7 @@ service cloud.firestore {
     }
 
     // PARTNER ACCOUNT
+
     function isPartner() {
       return signedIn()
         && request.auth.uid == 'ciz1J9RjIOP0TiJSD1Ad4vDAuGu2'
@@ -28,73 +34,252 @@ service cloud.firestore {
       return isOwner() || isPartner();
     }
 
+
+    // ========================================
+    // SERVICE VALIDATION
+    // ========================================
+
+    function validService(serviceId) {
+      let data = request.resource.data;
+
+      return serviceId.matches('^[a-z0-9][a-z0-9-]{1,63}$')
+
+        && data.keys().hasAll([
+          'category',
+          'title',
+          'description',
+          'image',
+          'startingPricePhp',
+          'turnaround',
+          'availability',
+          'published',
+          'updatedAt'
+        ])
+
+        && data.keys().hasOnly([
+          'category',
+          'title',
+          'description',
+          'image',
+          'startingPricePhp',
+          'turnaround',
+          'availability',
+          'published',
+          'updatedAt'
+        ])
+
+        && data.category is string
+        && data.category.size() > 0
+        && data.category.size() <= 80
+
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 120
+
+        && data.description is string
+        && data.description.size() > 0
+        && data.description.size() <= 1000
+
+        && data.image is string
+        && data.image.size() <= 300
+
+        && (
+          data.image == ''
+          || (
+            data.image.matches('^assets/[A-Za-z0-9_./ -]+$')
+            && !data.image.matches('.*[.][.].*')
+          )
+        )
+
+        && (
+          data.startingPricePhp == null
+          || (
+            data.startingPricePhp is int
+            && data.startingPricePhp >= 0
+            && data.startingPricePhp <= 5000000
+          )
+        )
+
+        && data.turnaround is string
+        && data.turnaround.size() <= 120
+
+        && data.availability is string
+        && data.availability.size() > 0
+        && data.availability.size() <= 80
+
+        && data.published is bool
+
+        && data.updatedAt == request.time;
+    }
+
+
+    // ========================================
+    // CREATIVE STUDIO SERVICES
+    // ========================================
+
     match /services/{serviceId} {
+
+      // Guests can only see published services.
+
       allow get, list: if isAuthorizedTeam()
         || resource.data.published == true;
 
-      allow create, update, delete: if false;
+      // Only verified owner and partner can save.
+
+      allow create, update: if isAuthorizedTeam()
+        && validService(serviceId);
+
+      allow delete: if false;
     }
+
+
+    // ========================================
+    // COMMISSION TERMS
+    // ========================================
 
     match /creativeSettings/{settingId} {
-      allow get: if isAuthorizedTeam()
-        || settingId == 'terms';
 
-      allow list, create, update, delete: if false;
+      allow get: if settingId == 'terms'
+        && (
+          isOwner()
+          || resource.data.published == true
+        );
+
+      allow create, update: if isOwner()
+
+        && settingId == 'terms'
+
+        && request.resource.data.keys().hasAll([
+          'content',
+          'published',
+          'updatedAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          'content',
+          'published',
+          'updatedAt'
+        ])
+
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.content.size() <= 10000
+
+        && request.resource.data.published is bool
+        && request.resource.data.updatedAt == request.time;
+
+      allow list, delete: if false;
     }
+
+
+    // ========================================
+    // COMMISSION REQUESTS
+    // ========================================
 
     match /commissionRequests/{requestId} {
+
       allow read: if isAuthorizedTeam();
+
       allow create, update, delete: if false;
     }
+
+
+    // ========================================
+    // PHOTOGRAPHY BOOKINGS
+    // ========================================
 
     match /photographyBookings/{bookingId} {
+
       allow read: if isAuthorizedTeam();
+
       allow create, update, delete: if false;
     }
 
+
+    // ========================================
+    // BOOKING SLOTS
+    // ========================================
+
     match /bookingSlots/{slotId} {
+
       allow read, write: if false;
     }
+
+
+    // ========================================
+    // RATE LIMITS
+    // ========================================
 
     match /creativeRateLimits/{limitId} {
+
       allow read, write: if false;
     }
 
+
+    // ========================================
+    // CUSTOMER CONTACT REQUESTS
+    // ========================================
+
     match /contactRequests/{requestId} {
-      allow read: if isOwner() || isPartner();
+
+      allow read: if isAuthorizedTeam();
 
       allow create, delete: if false;
 
-      allow update: if (isOwner() || isPartner())
+      allow update: if isAuthorizedTeam()
+
         && request.resource.data.diff(resource.data)
           .affectedKeys()
-          .hasOnly(['status', 'updatedAt'])
+          .hasOnly([
+            'status',
+            'updatedAt'
+          ])
+
         && request.resource.data.status in [
           'new',
           'in-progress',
           'resolved'
         ]
+
         && request.resource.data.updatedAt == request.time;
     }
 
+
+    // ========================================
+    // STAFF ACCESS REQUESTS
+    // ========================================
+
     match /accessRequests/{requestId} {
+
       allow read: if isOwner();
 
       allow create, delete: if false;
 
       allow update: if isOwner()
+
         && request.resource.data.diff(resource.data)
           .affectedKeys()
-          .hasOnly(['status', 'reviewedAt'])
+          .hasOnly([
+            'status',
+            'reviewedAt'
+          ])
+
         && request.resource.data.status in [
           'pending',
           'approved',
           'rejected'
         ]
+
         && request.resource.data.reviewedAt == request.time;
     }
 
+
+    // ========================================
+    // BLOCK ALL OTHER ACCESS
+    // ========================================
+
     match /{document=**} {
+
       allow read, write: if false;
     }
   }
