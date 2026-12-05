@@ -1,3 +1,4 @@
+
 {
   "firestore": {
     "rules": "firestore.rules",
@@ -17,15 +18,56 @@
       "**/.*",
       "**/node_modules/**",
       "functions/**",
-      "design-references/**"
+      "design-references/**",
+      "**/*.env",
+      "**/*.pem",
+      "**/*.key",
+      "**/*serviceAccount*.json",
+      "**/*service-account*.json",
+      "**/*.log",
+      "**/*.bak",
+      "**/*.zip",
+      "package.json",
+      "package-lock.json"
     ],
     "headers": [
+      {
+        "source": "firebase-config.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "firebase-client.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
       {
         "source": "firebase-workflows.js",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
           }
         ]
       }
