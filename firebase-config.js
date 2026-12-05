@@ -1,25 +1,33 @@
+
 "use strict";
 
 window.PORTFOLIO_FIREBASE_CONFIG = Object.freeze({
-  apiKey: "AIzaSyBs9PgpxhVmsQWlNqKtEKmNT9hbf6g5VFA",
-  authDomain: "loxy-portfolio.firebaseapp.com",
-  projectId: "loxy-portfolio",
-  storageBucket: "loxy-portfolio.firebasestorage.app",
-  messagingSenderId: "606941223944",
-  appId: "1:606941223944:web:6a9b5a4badc7c7be3b85bd",
-  measurementId: "G-YE8MF441LD",
+  apiKey: "AIzaSyA1HdtPfKhgshPUnejrP-m9VnyYQi3hA0I",
+  authDomain: "krishelle-final-html-css-div.firebaseapp.com",
+  projectId: "krishelle-final-html-css-div",
+  storageBucket: "krishelle-final-html-css-div.firebasestorage.app",
+  messagingSenderId: "349146616164",
+  appId: "1:349146616164:web:b291b8d732c158ea70ea71",
+  measurementId: "G-61G11J4NT3",
 });
+
+// App Check reCAPTCHA Enterprise site key for approved domains.
 window.PORTFOLIO_APP_CHECK_SITE_KEY =
-  "6Lf11T0uAAAAANCDs8Fkf5kuzZFd3Ke793kIa1Uj";
-window.PORTFOLIO_OWNER_EMAIL = "gayumanekrishelle@gmail.com";
+  "6LcPrj8uAAAAAGfWTGBj3m8_1SIoWEEU3G-7Eryy";
+
+// OWNER EMAIL
+window.PORTFOLIO_OWNER_EMAIL =
+  "gayumanekrishelle@gmail.com";
+
+// AUTHORIZED DASHBOARD ACCOUNTS
 window.PORTFOLIO_DASHBOARD_ACCOUNTS = Object.freeze([
   Object.freeze({
-    uid: "ieTxbQZAsdd2iffWwsx7qzwHTUw1",
+    uid: "fdAZPJ35RZWcasMcfTzdbfSMYiO2",
     email: "gayumanekrishelle@gmail.com",
     role: "owner",
   }),
   Object.freeze({
-    uid: "JYeYBYOUQGTmqZKeFBYXMhfLnpw1",
+    uid: "ciz1J9RjIOP0TiJSD1Ad4vDAuGu2",
     email: "pm.rosalejos23@gmail.com",
     role: "partner",
   }),
