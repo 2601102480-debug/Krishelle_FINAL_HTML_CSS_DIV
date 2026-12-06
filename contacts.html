@@ -38,12 +38,18 @@
             <p>GCash support number: <button class="textbtn" id="copyGcash">09350973712 ⧉</button></p>
             <img alt="Instagram QR code" class="qr" src="assets/instagram-qr.png"/>
           </article>
-          <form class="panel" id="contactForm">
+          <form
+            class="panel"
+            id="formSubmitContact"
+            action="https://formsubmit.co/gayumanekrishelle@gmail.com"
+            method="POST"
+          >
             <h3>Send a message</h3>
-            <label>Your name<input maxlength="100" name="name" required=""/></label>
-            <label>Your email<input maxlength="254" name="email" required="" type="email"/></label>
-            <label>Subject<select name="subject"><option>Collaboration</option><option>Support</option><option>Art commission</option><option>Other</option></select></label>
-            <label>Your message and feedback<textarea maxlength="5000" name="message" required="" rows="5"></textarea></label>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <label>Your name<input maxlength="100" name="name" required></label>
+            <label>Your email<input maxlength="254" name="email" required type="email"></label>
+            <label>Subject<select name="subject" required><option>Collaboration</option><option>Support</option><option>Art commission</option><option>Other</option></select></label>
+            <label>Your message and feedback<textarea maxlength="5000" name="message" required rows="5"></textarea></label>
             <button class="primary" type="submit">Send message</button>
             <p class="muted" id="contactStatus" role="status" aria-live="polite">Submit your message securely for review.</p>
             <p class="muted" id="contactFallback" hidden><a href="mailto:gayumanekrishelle@gmail.com">Open an email draft instead ↗</a></p>
@@ -77,5 +83,64 @@
     <script src="firebase-client.js"></script>
     <script src="firebase-workflows.js?v=20261204-auth-diagnostics"></script>
     <script src="pages.js"></script>
+    <script>
+      const contactForm = document.querySelector("#formSubmitContact");
+      const contactStatus = document.querySelector("#contactStatus");
+      const contactFallback = document.querySelector("#contactFallback");
+      const contactSubmitButton = contactForm.querySelector('[type="submit"]');
+
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (contactForm.dataset.submitting === "true") return;
+
+        contactForm.dataset.submitting = "true";
+        contactForm.setAttribute("aria-busy", "true");
+        contactSubmitButton.disabled = true;
+        contactStatus.textContent = "Sending your message…";
+        contactFallback.hidden = true;
+
+        try {
+          const formData = new FormData(contactForm);
+          const payload = Object.fromEntries(formData.entries());
+          payload.name = String(payload.name).trim();
+          payload.email = String(payload.email).trim();
+          payload.subject = String(payload.subject).trim();
+          payload.message = String(payload.message).trim();
+          payload._replyto = payload.email;
+
+          const response = await fetch(
+            "https://formsubmit.co/ajax/gayumanekrishelle@gmail.com",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(payload),
+            },
+          );
+          const result = await response.json();
+
+          if (
+            !response.ok ||
+            (result.success !== true && result.success !== "true")
+          ) {
+            throw new Error(result.message || "FormSubmit rejected the message.");
+          }
+
+          contactForm.reset();
+          contactStatus.textContent = "Your message was sent successfully.";
+        } catch (error) {
+          console.error("Could not send the contact message.", error);
+          contactStatus.textContent =
+            "Your message could not be sent. Please try again or email me directly.";
+          contactFallback.hidden = false;
+        } finally {
+          delete contactForm.dataset.submitting;
+          contactForm.removeAttribute("aria-busy");
+          contactSubmitButton.disabled = false;
+        }
+      });
+    </script>
   </body>
 </html>
