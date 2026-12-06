@@ -78,6 +78,7 @@ const projects = [
       "An original animated folktale inspired by the Bakunawa of Visayan mythology. The story follows Denisia, a young village girl whose beautiful singing voice awakens an ancient serpent that steals the voices of her community and gradually devours the moon. Through creativity, rhythm, and unity, the villagers discover their first musical instruments and restore hope to their village.",
     image: "assets/the first instrument.png",
     externalLink: firstInstrumentsUrl,
+    link: firstInstrumentsUrl,
     information: [
       ["Genre", "Mythological Folktale"],
       ["Animation Style", "Illustrated Pop-up Storybook"],
@@ -96,7 +97,7 @@ const projects = [
       ["Gayumane", "Character Design and Music/SFX"],
       ["Asares", "Background Design"],
       ["Acham", "Background and Object Design"],
-      ["Namocatcat", "Background Design", firstInstrumentsUrl],
+      ["Namocatcat", "Background Design"],
     ],
   },
 ];
@@ -146,15 +147,6 @@ function drawProject(animate = false) {
   category.textContent = project.category || "";
   category.hidden = !project.category;
 
-  const categoryLink = $("#projectCategoryLink");
-  if (project.categoryLink) {
-    categoryLink.href = project.categoryLink;
-    categoryLink.hidden = false;
-  } else {
-    categoryLink.removeAttribute("href");
-    categoryLink.hidden = true;
-  }
-
   const information = $("#projectInformation");
   const informationList = $("#projectInformationList");
   informationList.replaceChildren();
@@ -172,29 +164,31 @@ function drawProject(animate = false) {
   const creditsList = $("#projectCreditsList");
   leader.textContent = project.leader ? `Group Leader: ${project.leader}` : "";
   creditsList.replaceChildren();
-  for (const [name, role, href] of project.credits || []) {
+  for (const [name, role] of project.credits || []) {
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
     term.textContent = name;
     detail.textContent = role;
-    if (href) {
-      const link = document.createElement("a");
-      link.href = href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Explore project ↗";
-      detail.append(document.createElement("br"), link);
-    }
     creditsList.append(term, detail);
   }
   credits.hidden = !project.credits;
 
   const link = $("#projectLink");
-  if (project.link) {
-    link.href = project.link;
+  const projectUrl = project.link || project.categoryLink;
+  if (projectUrl) {
+    link.href = projectUrl;
+    if (/^https:\/\//.test(projectUrl)) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+    }
     link.hidden = false;
   } else {
     link.removeAttribute("href");
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
     link.hidden = true;
   }
 

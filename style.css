@@ -2264,16 +2264,6 @@ body.thankyou-page {
   font-size: .9rem;
 }
 
-.project-carousel .project-category-link {
-  display: inline-block;
-  margin-top: -.5rem;
-}
-
-.project-carousel .project-credits dd a {
-  display: inline-block;
-  margin-top: .35rem;
-}
-
 .project-carousel .project-information,
 .project-carousel .project-credits {
   max-width: 46rem;
@@ -2313,8 +2303,21 @@ body.thankyou-page {
 }
 
 .project-carousel #projectLink {
-  display: inline-block;
-  margin-top: .5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .9rem;
+  padding: .6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.project-carousel #projectLink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px #0002;
 }
 
 .project-carousel .project-switching {
