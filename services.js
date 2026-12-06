@@ -1,6 +1,17 @@
 "use strict";
 
 (() => {
+  const creativeWork = document.querySelector(".creative-work");
+  if (creativeWork) {
+    creativeWork.querySelectorAll("video").forEach((video) => {
+      video.addEventListener("play", () => {
+        creativeWork.querySelectorAll("video").forEach((otherVideo) => {
+          if (otherVideo !== video) otherVideo.pause();
+        });
+      });
+    });
+  }
+
   const serviceGroups = [
     {
       category: "photography",
