@@ -2177,3 +2177,176 @@ body.thankyou-page {
     }
 
 }
+
+/* Project carousel */
+.project-carousel,
+.project-carousel * {
+  min-width: 0;
+}
+
+.project-carousel .project {
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.project-carousel .project-media {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.project-carousel .project-media-star {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--orange);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.project-carousel #projectImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: .8rem;
+  object-fit: contain;
+}
+
+.project-carousel #projectImage[hidden] {
+  display: none;
+}
+
+.project-carousel .project-image-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .9rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--orange);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.project-carousel .project-image-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px #0002;
+}
+
+.project-carousel .project-tools {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-carousel .project-tools li {
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: .85rem;
+}
+
+.project-carousel .project-category {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.project-carousel .project-category-link {
+  display: inline-block;
+  margin-top: -.5rem;
+}
+
+.project-carousel .project-credits dd a {
+  display: inline-block;
+  margin-top: .35rem;
+}
+
+.project-carousel .project-information,
+.project-carousel .project-credits {
+  max-width: 46rem;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  text-align: left;
+}
+
+.project-carousel .project-information h4,
+.project-carousel .project-credits h4 {
+  margin-bottom: .75rem;
+}
+
+.project-carousel .project-information dl,
+.project-carousel .project-credits dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, .8fr) 1.5fr;
+  gap: .45rem 1rem;
+  margin: 0;
+}
+
+.project-carousel .project-information dt,
+.project-carousel .project-credits dt {
+  font-weight: 700;
+}
+
+.project-carousel .project-information dd,
+.project-carousel .project-credits dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project-carousel .project-leader {
+  margin-bottom: .75rem;
+}
+
+.project-carousel #projectLink {
+  display: inline-block;
+  margin-top: .5rem;
+}
+
+.project-carousel .project-switching {
+  animation: project-carousel-enter .4s ease both;
+}
+
+@keyframes project-carousel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .project-carousel .project-information dl,
+  .project-carousel .project-credits dl {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+
+  .project-carousel .project-information dd,
+  .project-carousel .project-credits dd {
+    margin-bottom: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel .project-switching {
+    animation: none;
+  }
+}

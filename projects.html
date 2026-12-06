@@ -30,14 +30,48 @@
         </div>
         <div class="project-carousel">
           <button aria-label="Previous project" id="prevProject">←</button>
-          <article class="project-card">
-            <div class="project-art" id="projectArt">
-              ✦
+          <article class="project" id="project1">
+            <div class="project-media" id="projectMediaContainer">
+              <span class="project-media-star" aria-hidden="true">✦</span>
+              <img id="projectImage" src="assets/Advertisement video.png" alt="Advertisement Campaign project artwork">
+              <a
+                class="project-image-link"
+                id="projectImageLink"
+                href="https://creativestudio-thefirstinstrument.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >Visit The First Instruments website ↗</a>
             </div>
             <p class="eyebrow" id="projectCount">01 / 03</p>
-            <h3 id="projectTitle">Little Garden</h3>
-            <p id="projectDesc">A cozy interactive planting game.</p>
-            <a href="garden.html" id="projectLink">Explore project ↗</a>
+            <h3 id="projectTitle">Advertisement Campaign</h3>
+            <p id="projectSubtitle" hidden></p>
+            <p id="projectDesc">A dynamic advertisement campaign for a new product launch. Combining original 2D illustrations, motion graphics, and creative video editing, our studio transforms artistic concepts into engaging promotional content that brings products and brands to life.</p>
+            <ul class="project-tools" id="projectTools" aria-label="Tools used">
+              <li>Canva</li>
+              <li>CapCut</li>
+              <li>Krita</li>
+              <li>ibisPaint</li>
+              <li>Alight Motion</li>
+            </ul>
+            <p class="project-category" id="projectCategory" hidden></p>
+            <a
+              class="project-category-link"
+              id="projectCategoryLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >Explore project ↗</a>
+            <section class="project-information" id="projectInformation" aria-label="Project information" hidden>
+              <h4>Project Information</h4>
+              <dl id="projectInformationList"></dl>
+            </section>
+            <section class="project-credits" id="projectCredits" aria-label="Production credits" hidden>
+              <h4>Production Credits</h4>
+              <p class="project-leader" id="projectLeader"></p>
+              <dl id="projectCreditsList"></dl>
+            </section>
+            <a href="welcome.html" id="projectLink">Explore project ↗</a>
           </article>
           <button aria-label="Next project" id="nextProject">→</button>
         </div>
