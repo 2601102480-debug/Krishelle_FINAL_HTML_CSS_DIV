@@ -18,15 +18,6 @@ clock();
 setInterval(clock, 1000);
 
 // Entrance, theme, and contact form
-on("#boxToggle", "click", () => {
-  const box = $("#boxNote");
-  box.hidden = !box.hidden;
-  $("#boxToggle").setAttribute("aria-expanded", String(!box.hidden));
-
-  const parcel = $(".parcel");
-  if (parcel) parcel.textContent = box.hidden ? "📦" : "🎁";
-});
-
 on("#themeBtn", "click", () => {
   document.body.classList.toggle("night");
   $("#themeBtn").textContent = document.body.classList.contains("night")
