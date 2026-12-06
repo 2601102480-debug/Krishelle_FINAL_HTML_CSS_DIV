@@ -338,7 +338,8 @@ try {
         Array.isArray(item) &&
         typeof item[0] === "string" &&
         ["illustration", "photography", "animation"].includes(item[1]) &&
-        typeof item[2] === "string",
+        typeof item[2] === "string" &&
+        (item[2] === "" || /^(assets\/|https:\/\/)/.test(item[2])),
     )
     .map(([title, category, src]) => ({ title, category, src }));
 } catch (error) {
@@ -378,6 +379,7 @@ if (galleryGrid) {
   let visibleGalleryArt = [];
   let currentGalleryIndex = 0;
   let galleryTransitionTimer;
+  let galleryCloseTimer;
   let galleryRevealObserver;
 
   function pauseLightboxVideo() {
@@ -417,6 +419,15 @@ if (galleryGrid) {
     setLightboxArtwork();
     galleryLightbox.showModal();
     $("#galleryLightboxClose").focus();
+  }
+
+  function closeLightbox() {
+    if (!galleryLightbox.open || galleryLightbox.dataset.closing === "true") {
+      return;
+    }
+    galleryLightbox.dataset.closing = "true";
+    galleryLightbox.classList.add("is-closing");
+    galleryCloseTimer = window.setTimeout(() => galleryLightbox.close(), 160);
   }
 
   function moveLightboxArtwork(direction) {
@@ -534,7 +545,7 @@ if (galleryGrid) {
       renderGallery();
     }
 
-    if (galleryLightbox.open) galleryLightbox.close();
+    if (galleryLightbox.open) closeLightbox();
   }
 
   galleryFilterButtons.forEach((button) =>
@@ -549,14 +560,25 @@ if (galleryGrid) {
     moveLightboxArtwork(1),
   );
   $("#galleryLightboxClose").addEventListener("click", () =>
-    galleryLightbox.close(),
+    closeLightbox(),
   );
   galleryLightbox.addEventListener("click", (event) => {
-    if (event.target === galleryLightbox) galleryLightbox.close();
+    if (event.target === galleryLightbox) closeLightbox();
   });
-  galleryLightbox.addEventListener("close", pauseLightboxVideo);
+  galleryLightbox.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeLightbox();
+  });
+  galleryLightbox.addEventListener("close", () => {
+    window.clearTimeout(galleryCloseTimer);
+    galleryLightbox.classList.remove("is-closing");
+    delete galleryLightbox.dataset.closing;
+    pauseLightboxVideo();
+  });
   document.addEventListener("keydown", (event) => {
-    if (!galleryLightbox.open) return;
+    if (!galleryLightbox.open || galleryLightbox.dataset.closing === "true") {
+      return;
+    }
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       moveLightboxArtwork(-1);

@@ -2569,6 +2569,11 @@ body.thankyou-page {
   object-fit: contain;
 }
 
+.gallery-page .gallery-lightbox-media img[hidden],
+.gallery-page .gallery-lightbox-media video[hidden] {
+  display: none;
+}
+
 .gallery-page .gallery-lightbox-caption {
   display: flex;
   align-items: baseline;
@@ -2646,6 +2651,8 @@ body.thankyou-page {
 }
 
 .services-page .creative-showcase-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -2675,7 +2682,7 @@ body.thankyou-page {
 
 .services-page .creative-showcase-content {
   display: flex;
-  height: calc(100% - 250px);
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   padding: 1.2rem;
