@@ -2308,9 +2308,11 @@ body.thankyou-page {
   justify-content: center;
   margin-top: .9rem;
   padding: .6rem 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--orange);
   border-radius: 999px;
+  background: var(--orange);
   color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
   transition: transform .2s ease, box-shadow .2s ease;
 }
