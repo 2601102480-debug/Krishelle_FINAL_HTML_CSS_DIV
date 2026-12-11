@@ -1,85 +1,74 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Art Gallery</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gallery | Krishelle Portfolio</title>
     <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <header>
-        <h1>MY ART GALLERY</h1>
-
-        <p class="tagline">
-            Every artwork tells a story, and every
-            color expresses an emotion.
-        </p>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="contacts.html">Contacts</a>
-            <a href="gallery.html">Gallery</a>
-        </nav>
-    </header>
-
-    <main class="page-content">
-
-        <h2>My Creative Works</h2>
-
-        <p>
-            Welcome to my art gallery! Here are some
-            of my digital illustrations, inspired
-            by imagination, emotions, and creativity.
-        </p>
-
-      
-<section class="gallery-grid">
-
-    <!-- FIRST DRAWING -->
-    <article class="artwork">
-        <a href="images/bird.jpg" target="_blank">
-            <img src="images/bird.jpg"
-                 alt="Blue bird and spirit illustration">
-        </a>
-        <h3>The Bird and the Spirit</h3>
-        <p>Digital Illustration</p>
-    </article>
-
-    <!-- SECOND DRAWING -->
-    <article class="artwork">
-        <a href="images/duck.jpg" target="_blank">
-            <img src="images/duck.jpg"
-                 alt="Cute duck holding a spoon">
-        </a>
-        <h3>Little Duck</h3>
-        <p>Character Illustration</p>
-    </article>
-
-    <!-- THIRD DRAWING -->
-    <article class="artwork">
-        <a href="images/fantasy.jpg" target="_blank">
-            <img src="images/fantasy.jpg"
-                 alt="Blue fantasy landscape">
-        </a>
-        <h3>Fantasy World</h3>
-        <p>Fantasy Digital Art</p>
-    </article>
-
-</section>
-                <h3>Fantasy World</h3>
-                <p>Fantasy Digital Art</p>
-            </article>
-
-        </section>
-
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="home.html">✦ K<span>M</span></a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="services.html" >Services✿</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" aria-label="Switch theme">☾</button>
+        <a href="login.html" title="Staff login">♙ Staff</a>
+      </div>
+    </nav>
+    <main class="page-wrap gallery-page">
+      <section class="section" id="gallery" aria-labelledby="galleryTitle">
+        <div class="section-head">
+          <p class="eyebrow">03 / ART ARCHIVE</p>
+          <h2 id="galleryTitle">Gallery</h2>
+        </div>
+        <div class="filters">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="illustration" aria-pressed="false">Illustration</button>
+          <button class="filter" type="button" data-filter="photography" aria-pressed="false">Photography</button>
+          <button class="filter" type="button" data-filter="animation" aria-pressed="false">Animation</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+        <p class="muted">The admin can add or remove artwork in the local dashboard demo. To make uploads permanent for all visitors, connect cloud storage and a database.</p>
+        <dialog class="gallery-lightbox" id="galleryLightbox" aria-labelledby="galleryLightboxTitle">
+          <button class="gallery-lightbox-close" id="galleryLightboxClose" type="button" aria-label="Close preview">×</button>
+          <button class="gallery-lightbox-nav gallery-lightbox-prev" id="galleryLightboxPrev" type="button" aria-label="Previous artwork">←</button>
+          <figure class="gallery-lightbox-figure">
+            <div class="gallery-lightbox-media">
+              <img id="galleryLightboxImage" alt="" hidden>
+              <video id="galleryLightboxVideo" controls playsinline preload="none" hidden></video>
+            </div>
+            <figcaption class="gallery-lightbox-caption">
+              <h3 id="galleryLightboxTitle"></h3>
+              <p><span id="galleryLightboxCategory"></span><span id="galleryLightboxCount"></span></p>
+            </figcaption>
+          </figure>
+          <button class="gallery-lightbox-nav gallery-lightbox-next" id="galleryLightboxNext" type="button" aria-label="Next artwork">→</button>
+        </dialog>
+      </section>
     </main>
-
-    <footer>
-        <p>© 2026 Krshelle M. Gayumane</p>
+    <footer class="site-footer">
+      <img src="assets/Logo 2 creative studio.png" alt="Studio Logo" width="60" height="auto"><span id="year"></span> Krishelle M. Gayumane · Made with art & imagination · <a href="index.html">Entrance</a>
     </footer>
+    <div class="floating-dock" aria-label="Quick navigation">
+       <a href="welcome.html" title="Welcome">
+            ⌂
+        </a>
 
-</body>
+        <a href="index.html" title="Entrance">
+            🍂
+        </a>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js"></script>
+    <script src="pages.js"></script>
+  </body>
 </html>

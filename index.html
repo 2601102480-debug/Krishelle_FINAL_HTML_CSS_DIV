@@ -1,95 +1,40 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | Home</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Entrance | Creative Studio</title>
     <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <header>
-        <h1>MY PROFILE</h1>
-        <p class="tagline">
-            Turning imagination into art and ideas into reality.
-        </p>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="contacts.html">Contacts</a>
-            <a href="gallery.html">Gallery</a>
-        </nav>
-    </header>
-
-    <main>
-        <div class="container">
-            <div class="box profile">
-                <h2>MY PROFILE</h2>
-                <img
-                    src="images/Gayumane_Krishelle M._BCSApplicant.jpg..png"
-                    alt="Portrait of Krishelle M. Gayumane"
-                    class="profile-image"
-                    width="200"
-                    height="200"
-                >
-                <dl class="profile-details">
-                    <div>
-                        <dt>Name</dt>
-                        <dd>Krshelle M. Gayumane</dd>
-                    </div>
-                    <div>
-                        <dt>Age</dt>
-                        <dd>18</dd>
-                    </div>
-                    <div>
-                        <dt>Birth Year</dt>
-                        <dd>2008</dd>
-                    </div>
-                    <div>
-                        <dt>Course</dt>
-                        <dd>BSEMC</dd>
-                    </div>
-                    <div>
-                        <dt>University</dt>
-                        <dd>Bukidnon State University</dd>
-                    </div>
-                    <div>
-                        <dt>Location</dt>
-                        <dd>Malaybalay City, Philippines</dd>
-                    </div>
-                </dl>
-            </div>
-            <div class="box skills">
-                <h2>MY SKILLS</h2>
-                <ul>
-                    <li>Digital Illustration</li>
-                    <li>Sketching</li>
-                    <li>Abstract Art</li>
-                    <li>Creative Writing</li>
-                    <li>Web Design</li>
-                    <li>Motion Graphics</li>
-                </ul>
-            </div>
-            <div class="box favorites">
-                <h2>MY FAVORITES</h2>
-                <ul>
-                    <li>Cooking</li>
-                    <li>Playing Chess</li>
-                    <li>Watching Anime</li>
-                    <li>Reading Comics</li>
-                    <li>Writing Novels</li>
-                    <li>Listening to Music</li>
-                </ul>
-            </div>
-
+  </head>
+  <body>
+    <div class="page-wrap">
+      <div class="entrance" id="entrance">
+        <div class="entrance-backdrop" aria-hidden="true"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <header class="entrance-top">
+          <span>ILLUSTRATION • ANIMATION • DESIGN • EDITORIAL</span><span aria-live="off" id="clock"></span>
+        </header>
+        <div class="entrance-main">
+          <p class="eyebrow">2d art and Advertising / 2026</p>
+          <h1>Creative</h1>
+          <h1><span>Studio.</span></h1>
+          <p>Where imagination leaves its footprints.</p>
+          <div class="entrance-actions">
+            <a class="primary" href="welcome.html" id="guestBtn">Get Started <span>↗</span></a>
+            <a class="outline" href="login.html" id="loginBtn"> Log In <span>↗</span></a>
+          </div>
+          <p aria-live="polite" class="hint" id="entranceHint">Select guest mode or authorized team access.</p>
         </div>
-    </main>
-
-    <footer>
-        <p>© 2026 Krshelle M. Gayumane</p>
-    </footer>
-
-</body>
+        <footer class="entrance-foot">                  
+         <img src="assets/Logo 2 creative studio.png" alt="Studio Logo" width="80" height="auto"> KRISHELLE M. GAYUMANE &amp; MARLETH ROSALEJOS <span>PHILIPPINES · <span id="date"></span></span>
+        </footer>
+      </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js"></script>
+    <script src="pages.js"></script>
+  </body>
 </html>

@@ -1,70 +1,423 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacts | My Profile</title>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1">
+
+    <title>Contact | Krishelle Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>CONTACT ME</h1>
+    <!-- NAVIGATION -->
 
-        <p class="tagline">
-            Let's connect, share ideas, and create
-            something meaningful together.
-        </p>
+    <nav class="nav">
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="contacts.html">Contacts</a>
+        <a class="brand" href="home.html">
+            ✦ K<span>M</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
             <a href="gallery.html">Gallery</a>
-        </nav>
-    </header>
+            <a href="contacts.html">Contacts</a>
+            <a href="services.html">Services✿</a>
+        </div>
 
-    <main class="page-content">
+        <div class="nav-actions">
 
-        <h2>Let's Connect!</h2>
+            <button id="themeBtn"
+                    aria-label="Switch theme">
+                ☾
+            </button>
 
-        <p>
-            Thank you for visiting my personal website!
-            Feel free to connect with me through my
-            social media accounts.
-        </p>
-
-        <p>
-            <strong>Location:</strong>
-            Malaybalay City, Philippines
-        </p>
-
-        <p>
-            <strong>Instagram:</strong>
-            <a class="contact-link"
-               href="https://www.instagram.com/kshelx/"
-               target="_blank"
-               rel="noopener noreferrer">
-                @Kshelx
+            <a href="login.html" title="Staff login">
+                ♙ Staff
             </a>
-        </p>
 
-        <p>
-            <strong>Art Instagram:</strong>
-            @My_ministract_animation
-        </p>
+        </div>
 
-        <p>
-            <strong>Facebook:</strong>
-            Ssh elley shots
-        </p>
+    </nav>
 
-    </main>
 
-    <footer>
-        <p>© 2026 Krshelle M. Gayumane</p>
+    <!-- CONTACT SECTION -->
+
+    <div class="page-wrap">
+
+        <section class="section" id="contact">
+
+            <div class="section-head">
+
+                <p class="eyebrow">
+                    04 / SAY HELLO
+                </p>
+
+                <h2>Let's create something.</h2>
+
+            </div>
+
+            <div class="two-col">
+
+
+                <!-- SOCIAL MEDIA AND CONTACT INFORMATION -->
+
+                <article class="panel">
+
+                    <h3>Find me online</h3>
+
+                    <p>
+                        <a href="mailto:gayumanekrishelle@gmail.com">
+                            ✉ Email Krishelle
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.facebook.com/share/1Sr5bTuViN/"
+                           rel="noopener"
+                           target="_blank">
+                            ↗ Facebook — Ssh elley shots
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.instagram.com/my_ministract_animation712/"
+                           rel="noopener"
+                           target="_blank">
+                            ↗ Instagram — Art &amp; animation
+                        </a>
+                    </p>
+
+                    <p>
+                        Discord username:
+
+                        <button class="textbtn"
+                                id="copyDiscord">
+                            istingkols172 ⧉
+                        </button>
+                    </p>
+
+                    <p>
+                        GCash support number:
+
+                        <button class="textbtn"
+                                id="copyGcash">
+                            09350973712 ⧉
+                        </button>
+                    </p>
+
+                    <img
+                        alt="Instagram QR code"
+                        class="qr"
+                        src="assets/instagram-qr.png"
+                    >
+
+                </article>
+
+
+                <!-- GMAIL CONTACT FORM -->
+
+                <form
+                    class="panel"
+                    id="formSubmitContact"
+                    action="https://formsubmit.co/gayumanekrishelle@gmail.com"
+                    method="POST"
+                >
+
+                    <h3>Send a message</h3>
+
+
+                    <!-- EMAIL SUBJECT -->
+
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value="New Creative Studio Contact Message"
+                    >
+
+
+                    <!-- EMAIL FORMAT -->
+
+                    <input
+                        type="hidden"
+                        name="_template"
+                        value="table"
+                    >
+
+
+                    <!-- SPAM PROTECTION -->
+
+                    <input
+                        type="hidden"
+                        name="_captcha"
+                        value="true"
+                    >
+
+                    <input
+                        type="text"
+                        name="_honey"
+                        tabindex="-1"
+                        autocomplete="off"
+                        aria-hidden="true"
+                        style="display:none"
+                    >
+
+
+                    <!-- CUSTOMER NAME -->
+
+                    <label>
+                        Your name
+
+                        <input
+                            type="text"
+                            name="name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+                    </label>
+
+
+                    <!-- CUSTOMER EMAIL -->
+
+                    <label>
+                        Your email
+
+                        <input
+                            type="email"
+                            name="email"
+                            maxlength="254"
+                            autocomplete="email"
+                            required
+                        >
+                    </label>
+
+
+                    <!-- SUBJECT -->
+
+                    <label>
+                        Subject
+
+                        <select name="subject" required>
+
+                            <option value="Collaboration">
+                                Collaboration
+                            </option>
+
+                            <option value="Support">
+                                Support
+                            </option>
+
+                            <option value="Art commission">
+                                Art commission
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- CUSTOMER MESSAGE -->
+
+                    <label>
+                        Your message and feedback
+
+                        <textarea
+                            name="message"
+                            maxlength="5000"
+                            rows="5"
+                            required
+                        ></textarea>
+
+                    </label>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button
+                        class="primary"
+                        id="contactSubmitButton"
+                        type="submit"
+                    >
+                        Send message
+                    </button>
+
+
+                    <!-- STATUS MESSAGE -->
+
+                    <p
+                        class="muted"
+                        id="contactStatus"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Submit your message securely for review.
+                    </p>
+
+                    <p class="muted">
+
+                        <a href="mailto:gayumanekrishelle@gmail.com">
+                            Email me directly instead ↗
+                        </a>
+
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- INSTAGRAM QR SECTION -->
+
+            <div class="qr-section">
+
+                <h3>Find my art Instagram</h3>
+
+                <img
+                    src="assets/instagram-qr.png"
+                    alt="Instagram QR code for my_ministract_animation712"
+                    class="qr"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <img
+            src="assets/Logo 2 creative studio.png"
+            alt="Studio Logo"
+            width="60"
+            height="auto"
+        >
+
+        <span id="year"></span>
+
+        Krishelle M. Gayumane · Made with art &amp; imagination ·
+
+        <a href="index.html">Entrance</a>
+
     </footer>
+
+
+    <!-- FLOATING NAVIGATION -->
+
+    <div
+        class="floating-dock"
+        aria-label="Quick navigation"
+    >
+
+        <a href="welcome.html" title="Welcome">
+            ⌂
+        </a>
+
+        <a href="index.html" title="Entrance">
+            🍂
+        </a>
+
+    </div>
+
+
+    <!-- EXISTING FIREBASE SCRIPTS -->
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-functions-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+
+    <script src="firebase-client.js"></script>
+
+    <script src="firebase-workflows.js?v=20261204-auth-diagnostics"></script>
+
+    <script src="pages.js"></script>
+
+
+    <!-- CONTACT FORM JAVASCRIPT -->
+
+    <script>
+
+        (() => {
+
+            const form =
+                document.getElementById("formSubmitContact");
+
+            const button =
+                document.getElementById("contactSubmitButton");
+
+            const status =
+                document.getElementById("contactStatus");
+
+
+            form.addEventListener("submit", function (event) {
+
+                if (form.dataset.submitting === "true") {
+
+                    event.preventDefault();
+                    return;
+
+                }
+
+                form.dataset.submitting = "true";
+
+                button.disabled = true;
+
+                button.textContent = "Sending message...";
+
+                status.textContent =
+                    "Please wait while your message is being submitted.";
+
+                form.setAttribute("aria-busy", "true");
+
+                // Allow the normal HTML form submission.
+                // FormSubmit handles email delivery.
+
+            });
+
+
+            // Restore the button when returning to this page.
+
+            window.addEventListener("pageshow", function () {
+
+                delete form.dataset.submitting;
+
+                button.disabled = false;
+
+                button.textContent = "Send message";
+
+                form.removeAttribute("aria-busy");
+
+                status.textContent =
+                    "Submit your message securely for review.";
+
+            });
+
+        })();
+
+    </script>
 
 </body>
 </html>
